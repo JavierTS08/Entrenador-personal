@@ -2,6 +2,9 @@ import java.io.IOException;
 
 public class CatalogoDeRutinas {
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+
+        System.out.println("Hola");
+
         // Inicialización del catálogo de rutinas
     }
 
