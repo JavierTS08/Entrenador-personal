@@ -8,11 +8,22 @@ public class Utilidades {
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
         return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
     }
-
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
+        int numero = 0;
+        boolean valido = false;
+        while (!valido) {
+            System.out.print(mensaje);
+            String cadena = teclado.nextLine();
+            try{
+                numero = Integer.parseInt(cadena);
+                valido = numero >= minimo && numero <= maximo;
+            }catch(NumberFormatException e){
+                valido = false;
+            }
+        }
         // Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
         // solicitarlo)
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
+        return numero; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
     }
 
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
