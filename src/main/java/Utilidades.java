@@ -33,9 +33,20 @@ public class Utilidades {
     }
 
     public static int diaSemanaAPosicion(String dia) {
+            if (dia == null || dia.length() !=1){
+                return -1;
+            }
+            String[] iniciales = {"L", "M", "X", "J", "V", "S", "D"};
+            String diaUpper = dia.toUpperCase();
+            int resultado = -1;
+            for (int i = 0; i < iniciales.length; i++){
+                if (iniciales[i].equals(diaUpper)){
+                    resultado = i;
+                }
+            }
         // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
         // o -1 si no es un día válido
-        return 0; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
+        return resultado; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
     }
 
     public static String posicionADiaSemana(int pos) {
