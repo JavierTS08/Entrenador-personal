@@ -5,8 +5,10 @@ import java.util.Scanner;
  */
 public class Utilidades {
     public static String leerCadena(Scanner teclado, String s) {
+        System.out.print(s);
+        String linea= teclado.nextLine();
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
+        return linea; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
     }
 
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
@@ -16,6 +18,7 @@ public class Utilidades {
     }
 
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
+
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
         return 0; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
