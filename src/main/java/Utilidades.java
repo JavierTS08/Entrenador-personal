@@ -82,6 +82,7 @@ public class Utilidades {
     }
 
     public static String posicionADiaSemana(int pos) {
+
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
         return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
