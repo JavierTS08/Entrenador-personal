@@ -7,10 +7,6 @@ public class Rutina {
     private int numEjercicios;
     private int numEstiramientos;
 
-    /**
-     * 1. Recibo el nombre de la rutina, el número máximo de ejercicios y el número máximo de estiramientos permitidos.
-     * 2.
-     */
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
         this.nombre = nombre;
         this.maxEjercicios = maxEjercicios;
