@@ -10,21 +10,6 @@ public class Utilidades {
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
         return linea; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
     }
-    /**
-     *1. Declaración de variables: inicializamos numero a 0 y valido a false para controlar si el número introducido es correcto.
-     *
-     * 2. Bucle while: utilizamos while (!valido) para repetir la petición mientras el número no sea válido.
-     *
-     * 3. Lectura por teclado: mostramos el mensaje con System.out.print(mensaje) y recogemos la entrada del usuario mediante teclado.nextLine().
-     *
-     * 4. Conversión a entero: utilizamos Integer.parseInt(cadena) para convertir el texto introducido en un número entero.
-     *
-     * 5. Comprobación del rango: comprobamos que el número esté entre el mínimo y el máximo mediante numero >= minimo && numero <= maximo.
-     *
-     * 6. Control de errores: utilizamos try-catch para evitar que el programa se detenga si el usuario introduce letras, decimales u otros valores que no sean enteros. Si ocurre, vuelve a solicitar el número.
-     *
-     * 7. Devolución del resultado: cuando el número es válido, el bucle termina y return numero devuelve el número introducido.
-     */
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         int numero = 0;
         boolean valido = false;
@@ -42,28 +27,27 @@ public class Utilidades {
         // solicitarlo)
         return numero; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
     }
-
+    /**
+     * 1-Inicializar la variable int i = -1( un valor que representa "día no válido") para forzar a que el bucle se ejecute al menos una vez.
+     * 2-Bucle while(i == -1) repite todo lo que hay dentro de sus llaves mientras el usuario no escriba un día correcto.
+     * 3-System.out.print(mensaje) muestra el mensaje y String dia = teclado.nextLine(); guarda el texto que el usuario escribe.
+     * 4-i = diaSemanaAPosicion(dia); llama a otro método auxiliar que convierte la letra (L, M, X, J, V, S, D) en un número del 0 al 6. Si el usuario escribió algo incorrecto, ese método devuelve -1 y el bucle vuelve a empezar.
+     * 5-return i se ejecuta cuando el usuario por fin introduce un día válido (haciendo que i deje de valer -1 y se rompa el bucle), devolviendo el número correspondiente a ese día.
+     */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
+        int i=-1;
+        while(i==-1){
+           System.out.print(mensaje);
+           String dia = teclado.nextLine();
+           i= diaSemanaAPosicion(dia);
+       }
+        return i;
 
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
+        // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
     }
-    /**
-     * 1. Comprobación de entradas inválidas: utilizamos if (dia == null || dia.length() != 1) para comprobar que la cadena no sea null y que tenga exactamente un carácter. Si no cumple estas condiciones, devolvemos -1 para indicar que la entrada no es válida.
-     *
-     * 2. Creación del array: declaramos un array de cadenas llamado iniciales que contiene las iniciales de los siete días de la semana. Cada posición representa un día: 0 para lunes, 1 para martes, 2 para miércoles, etc.
-     *
-     * 3. Conversión a mayúsculas: utilizamos dia.toUpperCase() para convertir la letra introducida a mayúsculas y así aceptar tanto entradas en mayúsculas como en minúsculas.
-     *
-     * 4. Inicialización del resultado: creamos la variable resultado y la inicializamos a -1, que será el valor que devolveremos si no encontramos ninguna coincidencia.
-     *
-     * 5. Búsqueda mediante un bucle for: recorremos el array utilizando for y comparamos cada elemento con la inicial introducida mediante equals(), que permite comparar correctamente el contenido de dos cadenas.
-     *
-     * 6. Asignación del resultado: si encontramos una coincidencia, guardamos la posición del elemento en la variable resultado. De esta forma, obtenemos el número correspondiente al día de la semana.
-     *
-     * 7. Devolución del resultado: finalmente, utilizamos return resultado para devolver la posición encontrada o -1 si la inicial introducida no corresponde a ningún día de la semana.
-     */
+
     public static int diaSemanaAPosicion(String dia) {
             if (dia == null || dia.length() !=1){
                 return -1;
@@ -80,11 +64,21 @@ public class Utilidades {
         // o -1 si no es un día válido
         return resultado; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
     }
-
+    /**
+     * 1-String[] dias = {...}; crea un array con los 7 días ordenados. En Java las posiciones empiezan en 0, así que "Lunes" está en la posición 0 y "Domingo" en la 6.
+     * 2-String resultado = "Desconocido"; prepara la respuesta asumiendo inicialmente que el número recibido podría no ser válido.
+     * 3-if(pos >= 0 && pos <= 6) comprueba que el número esté entre 0 y 6 (ambos incluidos) para evitar errores al buscar en el arreglo.
+     * 4-resultado = dias[pos]; si el número es válido, entra al if y reemplaza "Desconocido" por el día que corresponda a esa posición en la lista.
+     * 5-return resultado; devuelve el nombre del día encontrado (o "Desconocido" si el número estaba fuera de rango).
+     */
     public static String posicionADiaSemana(int pos) {
-
+        String[] dias={"Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"};
+        String resultado = "Desconocido";
+        if(pos>=0 && pos <=6){
+            resultado = dias[pos];
+        }
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
-        return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
+        return resultado; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
     }
 }
