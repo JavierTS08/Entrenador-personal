@@ -64,15 +64,21 @@ public class Utilidades {
         // o -1 si no es un día válido
         return resultado; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
     }
-
+    /**
+     * 1-String[] dias = {...}; crea un array con los 7 días ordenados. En Java las posiciones empiezan en 0, así que "Lunes" está en la posición 0 y "Domingo" en la 6.
+     * 2-String resultado = "Desconocido"; prepara la respuesta asumiendo inicialmente que el número recibido podría no ser válido.
+     * 3-if(pos >= 0 && pos <= 6) comprueba que el número esté entre 0 y 6 (ambos incluidos) para evitar errores al buscar en el arreglo.
+     * 4-resultado = dias[pos]; si el número es válido, entra al if y reemplaza "Desconocido" por el día que corresponda a esa posición en la lista.
+     * 5-return resultado; devuelve el nombre del día encontrado (o "Desconocido" si el número estaba fuera de rango).
+     */
     public static String posicionADiaSemana(int pos) {
-
-
-
-
-
+        String[] dias={"Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"};
+        String resultado = "Desconocido";
+        if(pos>=0 && pos <=6){
+            resultado = dias[pos];
+        }
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
-        return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
+        return resultado; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
     }
 }
