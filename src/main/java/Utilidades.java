@@ -27,12 +27,25 @@ public class Utilidades {
         // solicitarlo)
         return numero; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
     }
-
+    /**
+     * 1-Inicializar la variable int i = -1( un valor que representa "día no válido") para forzar a que el bucle se ejecute al menos una vez.
+     * 2-Bucle while(i == -1) repite todo lo que hay dentro de sus llaves mientras el usuario no escriba un día correcto.
+     * 3-System.out.print(mensaje) muestra el mensaje y String dia = teclado.nextLine(); guarda el texto que el usuario escribe.
+     * 4-i = diaSemanaAPosicion(dia); llama a otro método auxiliar que convierte la letra (L, M, X, J, V, S, D) en un número del 0 al 6. Si el usuario escribió algo incorrecto, ese método devuelve -1 y el bucle vuelve a empezar.
+     * 5-return i se ejecuta cuando el usuario por fin introduce un día válido (haciendo que i deje de valer -1 y se rompa el bucle), devolviendo el número correspondiente a ese día.
+     */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
+        int i=-1;
+        while(i==-1){
+           System.out.print(mensaje);
+           String dia = teclado.nextLine();
+           i= diaSemanaAPosicion(dia);
+       }
+        return i;
 
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
+        // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
     }
 
     public static int diaSemanaAPosicion(String dia) {
@@ -53,6 +66,11 @@ public class Utilidades {
     }
 
     public static String posicionADiaSemana(int pos) {
+
+
+
+
+
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
         return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
