@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Rutina {
     private String nombre;
     private int maxEjercicios;
@@ -26,12 +28,12 @@ public class Rutina {
 
     public String[] getEjercicios() {
         // Devuelve los ejercicios de la rutina (array de longitud igual al número de ejercicios actuales)
-        return ejercicios; // @todo MODIFICAR PARA DEVOLVER LOS EJERCICIOS DE LA RUTINA
+        return Arrays.copyOf(this.ejercicios, this.numEjercicios); // @todo MODIFICAR PARA DEVOLVER LOS EJERCICIOS DE LA RUTINA
     }
 
     public String[] getEstiramientos() {
         // Devuelve los estiramientos de la rutina (array de longitud igual al número de estiramientos actuales)
-        return estiramientos; // @todo MODIFICAR PARA DEVOLVER LOS ESTIRAMIENTOS DE LA RUTINA
+        return Arrays.copyOf(this.estiramientos,this.numEstiramientos); // @todo MODIFICAR PARA DEVOLVER LOS ESTIRAMIENTOS DE LA RUTINA
     }
 
     public boolean agregarEjercicio(String ejercicio) {
