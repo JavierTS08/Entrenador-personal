@@ -41,7 +41,7 @@ public class Rutina {
             this.numEjercicios++;
             agregado = true;
         }else{
-            System.out.println("No se pueden añadir más ejercicios. ");
+            System.out.println("No se pueden añadir más ejercicios.");
         }
         // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
         return agregado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
@@ -54,7 +54,7 @@ public class Rutina {
             this.numEstiramientos++;
             agregado = true;
         }else{
-            System.out.println("No se pueden añadir más estiramientos. ");
+            System.out.println("No se pueden añadir más estiramientos.");
         }
         // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
         return agregado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
