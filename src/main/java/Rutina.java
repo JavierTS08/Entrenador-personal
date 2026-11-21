@@ -36,12 +36,12 @@ public class Rutina {
 
     public boolean agregarEjercicio(String ejercicio) {
         boolean agregado = false;
-        if(this.numEjercicios < this.maxEjercicios){
+        if(ejerciciosCompletos()){
+            System.out.println("No se pueden añadir más ejercicios.");
+        }else{
             this.ejercicios[this.numEjercicios] = ejercicio;
             this.numEjercicios++;
             agregado = true;
-        }else{
-            System.out.println("No se pueden añadir más ejercicios. ");
         }
         // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
         return agregado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
@@ -49,25 +49,33 @@ public class Rutina {
 
     public boolean agregarEstiramiento(String estiramiento) {
         boolean agregado = false;
-        if(this.numEstiramientos < this.maxEstiramientos){
+        if(estiramientosCompletos()){
+            System.out.println("No se pueden añadir más estiramientos.");
+        }else{
             this.estiramientos[this.numEstiramientos] = estiramiento;
             this.numEstiramientos++;
             agregado = true;
-        }else{
-            System.out.println("No se pueden añadir más estiramientos. ");
         }
         // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
         return agregado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
     }
 
     public boolean ejerciciosCompletos() {
+        boolean completo = false;
+        if(this.maxEjercicios == this.numEjercicios){
+            completo=true;
+        }
         // Comprueba si la rutina tiene el máximo de ejercicios
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS EJERCICIOS
+        return completo; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS EJERCICIOS
     }
 
     public boolean estiramientosCompletos() {
+        boolean completo = false;
+        if(this.maxEstiramientos == this.numEstiramientos){
+            completo=true;
+        }
         // Comprueba si la rutina tiene el máximo de estiramientos
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS ESTIRAMIENTOS
+        return completo; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS ESTIRAMIENTOS
     }
 
     public int numEjercicios() {
