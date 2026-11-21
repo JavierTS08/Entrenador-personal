@@ -80,32 +80,52 @@ public class Rutina {
 
     public int numEjercicios() {
         // Devuelve el número de ejercicios de la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE EJERCICIOS
+        return this.numEjercicios; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE EJERCICIOS
     }
 
     public int numEstiramientos() {
         // Devuelve el número de estiramientos de la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE ESTIRAMIENTOS
+        return this.numEstiramientos; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE ESTIRAMIENTOS
     }
 
     @Override
     public String toString() {
+        StringBuilder sb =  new StringBuilder();
+        sb.append("Rutina: ").append(nombre).append("\n");
+        sb.append("Ejercicios:\n");
+        for(int i=0; i<numEjercicios; i++){
+            sb.append("- ").append(ejercicios[i]).append("\n");
+        }
+        sb.append("Estiramientos:\n");
+        for(int i=0; i<numEstiramientos; i++){
+            sb.append(i+1).append(". ").append(estiramientos[i]).append("\n");
+        }
         // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     public String toRawString() {
+        StringBuilder sb =  new StringBuilder();
+        sb.append(nombre).append("\n");
+        for(int i=0; i<numEjercicios; i++){
+            sb.append(ejercicios[i]).append("\n");
+        }
+        sb.append("ESTIRAMIENTOS\n");
+        for(int i=0; i<numEstiramientos; i++){
+            sb.append(estiramientos[i]).append("\n");
+        }
+        sb.append("=====\n");
         // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     public int getMaxEjercicios() {
         // Devuelve el máximo de ejercicios permitidos en la rutina
-        return maxEjercicios; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
+        return this.maxEjercicios; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
     }
 
     public int getMaxEstiramientos() {
         // Devuelve el máximo de estiramientos permitidos en la rutina
-        return maxEstiramientos; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
+        return this.maxEstiramientos; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
     }
 }
