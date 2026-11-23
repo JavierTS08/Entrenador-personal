@@ -13,8 +13,6 @@ public class CatalogoDeRutinas {
     }
 
     public boolean agregarRutina(Rutina rutina) {
-
-
         // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
         return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
     }
