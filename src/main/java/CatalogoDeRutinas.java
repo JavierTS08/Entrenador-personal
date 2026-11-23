@@ -1,8 +1,14 @@
 import java.io.IOException;
 
 public class CatalogoDeRutinas {
-    public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+    private Rutina[] rutinas;
+    private int maxRutinasEnCAtalogo;
+    private int numRutinas;
 
+    public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+        this.maxRutinasEnCAtalogo = maxRutinasEnCatalogo;
+        this.rutinas = new Rutina[maxRutinasEnCAtalogo];
+        this.numRutinas = 0;
         // Inicialización del catálogo de rutinas
     }
 
