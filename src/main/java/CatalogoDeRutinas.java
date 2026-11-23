@@ -1,12 +1,20 @@
 import java.io.IOException;
 
 public class CatalogoDeRutinas {
-    public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+    private Rutina[] rutinas;
+    private int maxRutinasEnCAtalogo;
+    private int numRutinas;
 
+    public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
+        this.maxRutinasEnCAtalogo = maxRutinasEnCatalogo;
+        this.rutinas = new Rutina[maxRutinasEnCAtalogo];
+        this.numRutinas = 0;
         // Inicialización del catálogo de rutinas
     }
 
     public boolean agregarRutina(Rutina rutina) {
+
+
         // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
         return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
     }
@@ -25,13 +33,17 @@ public class CatalogoDeRutinas {
     }
 
     public boolean catalogoCompleto() {
+        boolean completo=false;
+        if(this.maxRutinasEnCAtalogo==this.numRutinas){
+            completo=true;
+        }
         // Comprueba si el catálogo de rutinas está completo
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
+        return completo; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
     }
 
     public int numRutinas() {
         // Devuelve el número de rutinas en el catálogo
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
+        return this.numRutinas; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
     }
 
     public void eliminarRutina(Rutina seleccionada) {
