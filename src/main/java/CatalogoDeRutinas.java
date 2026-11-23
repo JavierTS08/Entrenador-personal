@@ -7,7 +7,7 @@ public class CatalogoDeRutinas {
 
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         this.maxRutinasEnCatalogo = maxRutinasEnCatalogo;
-        this.rutinas = new Rutina[maxRutinasEnCAtalogo];
+        this.rutinas = new Rutina[maxRutinasEnCatalogo];
         this.numRutinas = 0;
         // Inicialización del catálogo de rutinas
     }
