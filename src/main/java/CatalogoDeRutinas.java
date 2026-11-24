@@ -40,7 +40,7 @@ public class CatalogoDeRutinas {
         int pos = 0;
         for (int i = 0; i < this.numRutinas; i++) {
             if (this.rutinas[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
-                resultado[pos++] = this.rutinas[i];
+                resultado[pos] = this.rutinas[i];
                 pos ++;
             }
         }
