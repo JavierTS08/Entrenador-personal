@@ -45,6 +45,25 @@ public class CatalogoDeRutinas {
     }
 
     public void eliminarRutina(Rutina seleccionada) {
+        int posicion=-1;
+        for(int i=0; i<numRutinas;i++){
+            if(rutinas[i]==seleccionada){
+                posicion=i;
+            }
+        }
+        if(posicion!=-1){
+            for(int i=posicion;i<numRutinas-1;i++){
+                rutinas[i]=rutinas[i+1];
+            }
+            rutinas[numRutinas-1]=null;
+            numRutinas--;
+        }
+
+
+
+
+
+
         // Elimina una rutina del catálogo
     }
 }
