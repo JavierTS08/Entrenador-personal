@@ -89,12 +89,6 @@ public class CatalogoDeRutinas {
             rutinas[numRutinas-1]=null;
             numRutinas--;
         }
-
-
-
-
-
-
         // Elimina una rutina del catálogo
     }
 }
