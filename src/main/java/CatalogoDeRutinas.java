@@ -1,4 +1,7 @@
+import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
@@ -58,7 +61,30 @@ public class CatalogoDeRutinas {
     }
 
     public void cargarRutinasDeArchivo(String nombreArchivo, int maxEjercicios, int maxEstiramientos) throws IOException {
-        // Carga las rutinas desde un archivo de texto y las añade al catálogo
+        try(BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(nombreArchivo), StandardCharsets.UTF_8))){
+            String linea;
+            Rutina rutina = null;
+            boolean leyendoEjercicios = true;
+            while((linea = br.readLine()) != null){
+                if(linea.isBlank()){
+                    
+                } else if (rutina == null) {
+                    rutina = new Rutina(linea, maxEjercicios, maxEstiramientos);
+                    leyendoEjercicios = true;
+                } else if (linea.equals("ESTIRAMIENTOS")) {
+                    leyendoEjercicios = false;
+                } else if (linea.equals("=====")) {
+                    agregarRutina(rutina);
+                    rutina = null;
+                }else{
+                    if (leyendoEjercicios) {
+                        rutina.agregarEjercicio(linea);
+                    }else{
+                        rutina.agregarEstiramiento(linea);
+                    }
+                }
+            }
+        }// Carga las rutinas desde un archivo de texto y las añade al catálogo
     }
 
     public boolean catalogoCompleto() {
