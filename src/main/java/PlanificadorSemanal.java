@@ -9,6 +9,9 @@ public class PlanificadorSemanal {
     }
 
     public void agregarEntrenamiento(int dia, Rutina rutina) {
+        if(dia >= 0 && dia <= 6){
+            dias[dia] = rutina;
+        }
         // Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo)
     }
 
