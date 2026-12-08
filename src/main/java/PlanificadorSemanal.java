@@ -30,6 +30,7 @@ public class PlanificadorSemanal {
                 }
             }
         }
+
         int ancho = maxLongitud + 1;
         StringBuilder separador = new StringBuilder();
         for (int i = 0; i < 7 *(ancho + 1); i++){
