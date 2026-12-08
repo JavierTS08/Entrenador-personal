@@ -1,8 +1,10 @@
 import java.io.IOException;
 
 public class PlanificadorSemanal {
+    private Rutina[] dias;
 
     public PlanificadorSemanal() {
+        dias = new Rutina[7];
         // Inicialización del planificador semanal
     }
 
