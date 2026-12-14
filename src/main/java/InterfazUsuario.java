@@ -1,11 +1,11 @@
 import java.util.Scanner;
 
 public class InterfazUsuario {
+
     private CatalogoDeRutinas catalogo;
     private PlanificadorSemanal planificador;
     private int maxEjercicios;
     private int maxEstiramientos;
-
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
         // Inicialización de la herramienta de entrenamiento
     }
